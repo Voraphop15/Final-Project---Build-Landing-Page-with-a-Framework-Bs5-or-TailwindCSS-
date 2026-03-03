@@ -1,0 +1,753 @@
+/* --- THEME VARIABLES (BROWN TONES) --- */
+:root {
+    /* Light Mode (Light Brown/Cream) */
+    --bg-main: #fdfbf7;
+    --bg-section: #f5f0e6;
+    --text-main: #3e2723;
+    --text-muted: #795548;
+    --primary: #8d6e63;
+    --primary-hover: #6d4c41;
+    --primary-subtle: rgba(141, 110, 99, 0.15);
+    --nav-bg: rgba(253, 251, 247, 0.95);
+    --card-bg: #ffffff;
+    --border-color: #eaddd7;
+    --notch-bg: #5d4037;
+    --nav-notch-bg: rgba(253, 251, 247, 0.65);
+}
+
+[data-theme="dark"] {
+    /* Dark Mode (Dark Chocolate/Brown) */
+    --bg-main: #2e1f1c;
+    --bg-section: #3e2723;
+    --text-main: #fdfbf7;
+    --text-muted: #d7ccc8;
+    --primary: #bcaaa4;
+    --primary-hover: #d7ccc8;
+    --primary-subtle: rgba(188, 170, 164, 0.15);
+    --nav-bg: rgba(46, 31, 28, 0.95);
+    --card-bg: #4e342e;
+    --border-color: #5d4037;
+    --notch-bg: #1f1412;
+    --nav-notch-bg: rgba(46, 31, 28, 0.65);
+}
+
+/* --- GLOBAL STYLES --- */
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.section-bg { background-color: var(--bg-section); }
+.heading-text { color: var(--text-main); }
+.text-muted { color: var(--text-muted) !important; }
+.card { background-color: var(--card-bg); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card * { color: var(--text-main); }
+.card .text-muted { color: var(--text-muted) !important; }
+.footer-bg { background-color: var(--bg-section); }
+
+/* --- BOOTSTRAP OVERRIDES --- */
+.text-primary { color: var(--primary) !important; }
+.bg-primary { background-color: var(--primary) !important; color: #fff !important; }
+.bg-primary-subtle { background-color: var(--primary-subtle) !important; }
+.btn-primary { 
+    background-color: var(--primary); 
+    border-color: var(--primary); 
+    color: #fff;
+}
+.btn-primary:hover { 
+    background-color: var(--primary-hover); 
+    border-color: var(--primary-hover); 
+}
+.btn-outline-primary { 
+    color: var(--primary); 
+    border-color: var(--primary); 
+}
+.btn-outline-primary:hover { 
+    background-color: var(--primary); 
+    color: #fff; 
+}
+.border-primary { border-color: var(--primary) !important; }
+.text-primary-hover:hover { color: var(--primary) !important; }
+
+/* --- NAVBAR & MEGA MENU --- */
+.custom-navbar {
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+.navbar-brand, .nav-link { color: var(--text-main) !important; font-weight: 500; }
+.nav-link:hover { color: var(--primary) !important; }
+
+/* Desktop Mega Menu Positioning */
+@media (min-width: 992px) {
+    .dropdown:hover .dropdown-menu { display: block; margin-top: 0; }
+    .mega-menu {
+        position: absolute !important;
+        left: 0;
+        right: 0;
+        background-color: var(--card-bg);
+    }
+}
+.dropdown-item { color: var(--text-main); }
+.dropdown-item:hover { background-color: var(--primary-subtle); color: var(--primary); }
+.bg-light-brown { background-color: var(--bg-section); }
+
+/* --- DYNAMIC NOTCH NAVBAR --- */
+.custom-navbar {
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    width: 100%;
+    top: 0;
+    left: 0;
+    right: 0;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-radius: 0;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+/* เมื่อ Scroll ลงมา (Scrolled State) */
+.custom-navbar.scrolled-notch {
+    top: 20px;
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto;
+    border-radius: 50px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border-color) !important;
+    
+    /* 2 บรรทัดนี้คือส่วนที่เพิ่มเข้ามาเพื่อทำติ่งเบลอครับ */
+    background-color: var(--nav-notch-bg) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Theme Toggle Button */
+#themeToggle, #themeToggle i {
+    color: var(--text-main) !important;
+    transition: color 0.3s ease;
+}
+
+#themeToggle:hover {
+    color: var(--primary) !important;
+}
+
+/* ปรับให้ขอบไม่โค้งเกินไปเวลาเปิดเมนูบนมือถือ */
+@media (max-width: 991px) {
+    .custom-navbar.scrolled-notch {
+        border-radius: 24px;
+    }
+}
+
+/* --- HERO SECTION IMAGE BACKGROUND --- */
+.hero-section {
+  /* 1. ดึงรูปโหมดสว่างมาแสดงเป็นค่าเริ่มต้น */
+  background-image: url('images/lightbg.jpg'); 
+  
+  /* 2. ตั้งค่าให้รูปกางเต็มพื้นที่ และอยู่กึ่งกลางเสมอ */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  /* (ออปชันเสริม) ใส่ Transition ให้เวลาสลับโหมดสว่าง/มืด รูปจะค่อยๆ เฟดเปลี่ยน ไม่กระตุก */
+  transition: background-image 0.5s ease-in-out;
+}
+
+/* 3. เมื่อสลับเป็นโหมดมืด ให้เปลี่ยนไปดึงรูปโหมดมืดมาแสดง */
+/* หมายเหตุ: ใช้ [data-theme="dark"] หรือ [data-bs-theme="dark"] ตามที่คุณตั้งค่าไว้ได้เลยครับ */
+[data-theme="dark"] .hero-section {
+  background-image: url('images/darkbg.png');
+}
+
+/* --- MAGNETIC BUTTON EFFECT --- */
+.magnetic-btn {
+  /* ทำให้ปุ่มเด้งกลับแบบสมูท (มีสปริง) เมื่อเมาส์ออก */
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* คลาสนี้จะถูก JS เติมเข้ามาตอนที่เมาส์ขยับอยู่บนปุ่ม (เพื่อปิด transition ชั่วคราวให้ขยับติดเมาส์) */
+.magnetic-btn.dragging {
+  transition: none;
+}
+
+.magnetic-text {
+  display: inline-block;
+  pointer-events: none; /* ให้ตัวหนังสือไม่ขวางการทำงานของเมาส์ */
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.magnetic-btn.dragging .magnetic-text {
+  transition: none;
+}
+
+/* --- COMPONENTS STYLING --- */
+.max-w-700 { max-width: 700px; }
+.feature-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.05) !important; }
+
+@media (min-width: 1200px) {
+    .transform-scale { transform: scale(1.05); z-index: 1; }
+}
+
+/* CTA Background detail */
+.cta-section {
+    background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+}
+
+/* --- เพิ่ม Hover Effect ให้ Card ใน Mega Menu ดูมีมิติขึ้น --- */
+.mega-menu .dropdown-item {
+    transition: all 0.2s ease-in-out;
+}
+
+.mega-menu .dropdown-item:hover {
+    transform: translateY(-2px); /* ลอยขึ้นเบาๆ 2px */
+    background-color: var(--primary-subtle);
+}
+
+/* --- Account Icon in Navbar --- */
+#accountIcon, #accountIcon i {
+    color: var(--text-main) !important;
+    transition: color 0.3s ease;
+}
+
+#accountIcon:hover {
+    color: var(--primary) !important;
+}
+
+/* --- Logo Cloud Hover Effect --- */
+.grayscale-hover {
+    transition: all 0.3s ease;
+}
+.grayscale-hover:hover {
+    opacity: 0.8 !important;
+}
+
+/* --- Infinite Scrolling Logo Marquee --- */
+.logo-slider {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    /* ทำขอบซ้าย-ขวาให้เบลอจางๆ เนียนตาขึ้น (Fade Edges) */
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.logo-slide-track {
+    display: flex;
+    width: max-content;
+    /* ปรับตัวเลข 25s เพื่อเร่งหรือลดความเร็วการเลื่อน */
+    animation: scrollLogos 25s linear infinite; 
+    transition: opacity 0.3s ease;
+}
+
+.logo-item {
+    display: flex;
+    align-items: center;
+    padding: 0 40px; /* ระยะห่างระหว่างโลโก้ */
+}
+
+/* เมื่อเอาเมาส์ไปชี้ โลโก้จะสว่างขึ้นและหยุดเลื่อนให้ดู */
+.logo-slider:hover .logo-slide-track {
+    opacity: 0.9 !important;
+    animation-play-state: paused;
+}
+
+/* สำหรับโหมดมืด (สมมติว่าคุณใช้ data-bs-theme="dark" ของ Bootstrap 5) */
+[data-bs-theme="dark"] .logo-item.text-body {
+  color: #f8f9fa !important; /* เปลี่ยนข้อความเป็นสีขาวสว่าง */
+}
+
+/* คำสั่งเลื่อนจาก 0 ไปถึง -50% (เลื่อนผ่านชุดที่ 1 พอดี แล้วจะกระตุกกลับมาเริ่มใหม่แบบไร้รอยต่อ) */
+@keyframes scrollLogos {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* --- Horizontal Scroll Section (How it works) --- */
+.horizontal-scroll-wrapper {
+    /* ตั้งความสูง 400vh เพื่อให้มีพื้นที่สำหรับ Scroll เมาส์ 3 Steps */
+    height: 400vh; 
+    position: relative;
+}
+
+.sticky-container {
+    position: sticky;
+    top: 0;
+    height: 100vh; /* ล็อคกล่องนี้ให้เต็มหน้าจอพอดี */
+    width: 100%;
+    overflow: hidden; /* ซ่อนส่วนที่ล้นออกไปขวามือ */
+}
+
+.horizontal-track {
+    width: 300vw; /* มี 3 Steps ก็ตั้งกว้าง 3 เท่าของหน้าจอ (300vw) */
+    will-change: transform; /* บอกเบราว์เซอร์ล่วงหน้าว่าจะมีการขยับ ลดอาการกระตุก */
+}
+
+.step-item {
+    width: 100vw; /* แต่ละ Step กว้างเต็ม 1 หน้าจอ */
+    height: 100%;
+}
+
+/* กฎนี้จะทำงานเฉพาะบนหน้าจอที่เล็กกว่า 768px (พวกมือถือ/แท็บเล็ตแนวตั้ง) */
+@media (max-width: 767.98px) {
+  /* 1. ดันกล่องเนื้อหา (ที่มีเลข 01, 02, 03) ลงมาให้พ้นหัวข้อ */
+  #stepTrack .container {
+    padding-top: 120px !important; /* ลองขยับตัวเลข 120px เพิ่มลดดูให้พอดีตานะครับ */
+  }
+
+  /* 2. (ออปชันเสริม) ลดขนาดเลข 01, 02, 03 ลงนิดนึง จะได้ประหยัดพื้นที่บนมือถือ */
+  #stepTrack .display-1 {
+    font-size: 4rem; /* จากเดิม display-1 มันจะใหญ่มากในมือถือ */
+    margin-bottom: 0.5rem !important;
+  }
+  
+  /* 3. (ออปชันเสริม) ลดขนาดหัวข้อ "3 Steps to Success" ลงนิดนึง */
+  #how-it-works .display-5 {
+    font-size: 2rem;
+  }
+}
+
+/* ==========================================
+   IMAGE BACKGROUND FOR HOW-IT-WORKS SECTION
+   ========================================== */
+
+#how-it-works {
+  /* 1. ตั้งค่าเริ่มต้น: ดึงรูปโหมดสว่าง (light2bg.jpg) มาโชว์ */
+  --how-it-works-bg: url('images/light2bg.jpg');
+
+  /* 2. นำภาพพื้นหลังมาใช้ และตั้งค่าให้แสดงผลสวยงามเต็มพื้นที่ */
+  background-image: var(--how-it-works-bg);
+  background-size: cover;       /* ขยายภาพให้เต็มพื้นที่เสมอ */
+  background-position: center;   /* จัดวางภาพให้อยู่กึ่งกลางเสมอ */
+  background-repeat: no-repeat;  /* ป้องกันไม่ให้ภาพแสดงซ้ำ */
+  
+  /* เพิ่มความนุ่มนวลเวลาสลับโหมดสว่าง/มืด (รูปจะค่อยๆ เฟดเปลี่ยน) */
+  transition: background-image 0.5s ease-in-out;
+}
+
+/* 3. เมื่อสลับเป็นโหมดมืด (Dark Mode): ให้เปลี่ยนไปใช้รูป dark2bg.png แทน */
+/* *หมายเหตุ: หากคุณใช้ Bootstrap 5 ค่าปกติจะเป็น [data-bs-theme="dark"] ให้แก้ให้ตรงตามที่คุณตั้งค่าไว้นะครับ* */
+[data-theme="dark"] #how-it-works {
+  --how-it-works-bg: url('images/dark2bg.jpg');
+}
+
+/* Feature Section */
+#features {
+  margin-top: -150px; /* ลองปรับตัวเลขดูครับ อาจจะ -100px หรือ -200px ให้พอดีตา */
+  position: relative; /* ต้องใส่เพื่อเปิดการทำงานของ z-index */
+  z-index: 20; /* ดันให้อยู่เลเยอร์บนสุด จะได้ทับพื้นที่สีม่วงได้เนียนๆ */
+}
+
+/* --- TEAM HOVER EXPANSION CARDS --- */
+.team-grid {
+  display: flex;
+  width: 100%;
+  height: 400px; 
+  gap: 10px; 
+  overflow: hidden;
+}
+
+.team-card {
+  position: relative;
+  flex: 1; 
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.team-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  filter: grayscale(80%) brightness(0.7);
+}
+
+.team-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px 20px 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  opacity: 0; 
+  transform: translateY(20px); 
+  transition: all 0.4s ease;
+}
+
+/* Hover Effects */
+.team-card:hover {
+  flex: 3; 
+}
+
+.team-card:hover img {
+  transform: scale(1.05);
+  filter: grayscale(0%) brightness(1); 
+}
+
+.team-card:hover .team-info {
+  opacity: 1;
+  transform: translateY(0); 
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .team-grid {
+    flex-direction: column; 
+    height: 800px; 
+  }
+}
+
+/* --- PRICING CARD TILT EFFECT --- */
+.hover-tilt-card {
+  /* ตั้งค่าความสมูทตอนเอาเมาส์เข้า-ออก (ใช้จังหวะสปริงแบบพรีเมียม) */
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative; /* เตรียมพร้อมสำหรับดัน z-index */
+}
+
+/* เอฟเฟกต์ตอนเอาเมาส์ชี้ (Hover) */
+.hover-tilt-card:hover {
+  z-index: 10; /* ดันการ์ดใบที่ชี้ให้ลอยทับใบอื่น */
+  /* เพิ่มเงาให้ดูฟุ้งและลอยสูงขึ้นจากหน้ากระดาษ */
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* 🃏 ทริคพิเศษ: แยกการเอียงของการ์ดแต่ละใบ */
+
+/* การ์ดใบที่ 1 (ซ้ายสุด): ให้ยกขึ้น ขยาย และเอียงไปทางซ้าย (-2 องศา) */
+.col-md-4:nth-child(1) .hover-tilt-card:hover,
+.col-lg-4:nth-child(1) .hover-tilt-card:hover {
+  transform: translateY(-15px) scale(1.05) rotate(-2deg);
+}
+
+/* การ์ดใบที่ 2 (ตรงกลาง - Most Popular): ให้ยกขึ้น ขยายเพิ่มอีกนิด แต่ไม่ต้องเอียง */
+.col-md-4:nth-child(2) .hover-tilt-card:hover,
+.col-lg-4:nth-child(2) .hover-tilt-card:hover {
+  transform: translateY(-20px) scale(1.08) rotate(0deg);
+}
+
+/* การ์ดใบที่ 3 (ขวาสุด): ให้ยกขึ้น ขยาย และเอียงไปทางขวา (2 องศา) */
+.col-md-4:nth-child(3) .hover-tilt-card:hover,
+.col-lg-4:nth-child(3) .hover-tilt-card:hover {
+  transform: translateY(-15px) scale(1.05) rotate(2deg);
+}
+
+/* (ออปชันเสริมสำหรับโหมดมืด) ปรับเงาให้เข้ากับพื้นหลังสีเข้ม */
+[data-bs-theme="dark"] .hover-tilt-card:hover {
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* --- HOVER TILT CARD ANIMATION --- */
+.hover-tilt-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-tilt-card:hover {
+  transform: translateY(-10px); /* ลอยขึ้น 10px */
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.1) !important; /* เงาเข้มขึ้นตอนลอย */
+}
+
+/* รองรับ Dark Mode ให้เงาไม่มืดจนมองไม่เห็น */
+[data-theme="dark"] .hover-tilt-card:hover {
+  box-shadow: 0 1.5rem 3rem rgba(255, 255, 255, 0.05) !important;
+}
+
+/* --- DARK MODE FORM INPUTS --- */
+[data-theme="dark"] .form-control {
+  background-color: var(--bg-main); /* ใช้สีพื้นหลังเข้ม */
+  border-color: var(--border-color); /* ใช้สีขอบที่ตั้งไว้ */
+  color: var(--text-main); /* สีตัวอักษรสีครีม */
+}
+
+/* ปรับสี Placeholder (ตัวอักษรจางๆ ในช่อง) ให้มองเห็นชัดขึ้น */
+[data-theme="dark"] .form-control::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* ตอนคลิกพิมพ์ (Focus) ให้ขอบเป็นสีน้ำตาลอ่อน (Primary) */
+[data-theme="dark"] .form-control:focus {
+  background-color: var(--bg-main);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.25rem var(--primary-subtle);
+  color: var(--text-main);
+}
+
+/* --- REVIEW CARD ANIMATION (Zoom & Soft Glow) --- */
+.review-card {
+  /* กำหนดความสมูทในการเปลี่ยนขนาด เงา และสีขอบ */
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              box-shadow 0.4s ease, 
+              border-color 0.4s ease;
+  border: 1px solid transparent !important; 
+}
+
+/* เอฟเฟกต์ตอนเอาเมาส์ชี้ */
+.review-card:hover {
+  /* ขยายขนาดขึ้น 3% และลอยขึ้นนิดนึง */
+  transform: translateY(-5px) scale(1.03); 
+  /* เปลี่ยนเงาให้เป็นสีน้ำตาลอ่อน (ให้เข้ากับแบรนด์) และฟุ้งกระจาย */
+  box-shadow: 0 1.5rem 3.5rem rgba(121, 85, 72, 0.15) !important; 
+  /* ขอบปรากฏเป็นสีน้ำตาลอ่อน */
+  border-color: var(--primary-subtle) !important; 
+  z-index: 2;
+}
+
+/* --- รองรับ Dark Mode --- */
+[data-theme="dark"] .review-card {
+  background-color: var(--bg-card); /* ดึงสีการ์ดโหมดมืดมาใช้ */
+}
+
+[data-theme="dark"] .review-card:hover {
+  /* ปรับเงาและสีขอบให้ดูสว่างขึ้นนิดๆ ในพื้นหลังสีมืด */
+  box-shadow: 0 1.5rem 3.5rem rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* =========================================
+   FAQ SEPARATED CARDS (LIGHT & DARK MODE)
+========================================= */
+
+/* 1. ตั้งค่าสีเริ่มต้น (Light Mode) ผ่านตัวแปร Bootstrap */
+.custom-separated-faq {
+  --bs-accordion-bg: #ffffff; /* สีพื้นหลังกล่อง */
+  --bs-accordion-color: #6c757d; /* สีตัวหนังสือคำตอบ (text-muted) */
+  --bs-accordion-btn-bg: #ffffff; /* สีพื้นหลังปุ่มคำถาม */
+  --bs-accordion-btn-color: #212529; /* สีตัวหนังสือคำถาม */
+  --bs-accordion-active-bg: #ffffff; /* สีพื้นหลังตอนกางออก */
+  --bs-accordion-active-color: var(--primary); /* สีคำถามตอนกางออก (ดึงสีหลักมาใช้) */
+  --bs-accordion-border-color: transparent; /* ซ่อนกรอบ */
+}
+
+/* 2. ตั้งค่าสีสำหรับโหมดมืด (Dark Mode) */
+[data-bs-theme="dark"] .custom-separated-faq {
+  --bs-accordion-bg: rgba(255, 255, 255, 0.05); /* กล่องสีมืดโปร่งแสง */
+  --bs-accordion-color: rgba(255, 255, 255, 0.7); /* ตัวหนังสือคำตอบสีขาวเทา */
+  --bs-accordion-btn-bg: rgba(255, 255, 255, 0.05); /* ปุ่มสีมืด */
+  --bs-accordion-btn-color: #ffffff; /* ตัวหนังสือคำถามสีขาวสว่าง */
+  --bs-accordion-active-bg: rgba(255, 255, 255, 0.05); /* พื้นหลังตอนกางออก */
+  --bs-accordion-border-color: rgba(255, 255, 255, 0.1); /* เพิ่มขอบบางๆ ให้กล่องดูแยกจากพื้นหลัง */
+}
+
+/* 3. ปรับแต่งความสวยงาม (Hover Effect & Layout) */
+.custom-separated-faq .accordion-item {
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.custom-separated-faq .accordion-button {
+  font-size: 1.05rem;
+  box-shadow: none !important; /* เอาขอบสีฟ้าของ Bootstrap ออกตอนคลิก */
+}
+
+/* ตอนเอาเมาส์ชี้ให้กล่องลอยขึ้น */
+.custom-separated-faq .accordion-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+}
+
+/* ปรับเงาตอน Hover ใน Dark Mode ให้เข้มขึ้นนิดนึงจะได้เห็นชัด */
+[data-bs-theme="dark"] .custom-separated-faq .accordion-item:hover {
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4) !important;
+}
+
+/* =========================================
+   REVIEW CARDS (DARK MODE FIX)
+========================================= */
+
+/* โหมดปกติ (เพิ่มแอนิเมชันตอนเอาเมาส์ชี้) */
+.review-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 🌟 โหมดมืด: สั่งให้กล่องเป็นสีสว่างโปร่งแสง และมีขอบบางๆ เพื่อแยกจากพื้นหลัง */
+[data-bs-theme="dark"] .review-card,
+.dark-theme .review-card {
+  background-color: rgba(255, 255, 255, 0.05) !important; 
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* เอฟเฟกต์ยกกล่องตอน Hover (เอาเมาส์ชี้) */
+.review-card:hover {
+  transform: translateY(-5px);
+}
+
+/* ปรับเงาให้ชัดขึ้นตอน Hover ในโหมดมืด */
+[data-bs-theme="dark"] .review-card:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ปรับสีของข้อความในโหมดมืดให้อ่านง่ายขึ้น */
+[data-bs-theme="dark"] .review-card .text-muted {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+[data-bs-theme="dark"] .review-card h6 {
+  color: #ffffff !important;
+}
+
+/* =========================================
+   FAQ PREMIUM ANIMATIONS (แอนิเมชันเสริม)
+========================================= */
+
+/* 1. ปรับจังหวะกางกล่องให้นุ่มนวลและดูมีน้ำหนักขึ้น */
+.custom-separated-faq .accordion-collapse {
+  transition: height 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); 
+}
+
+/* 2. เตรียมเอฟเฟกต์ให้ข้อความคำตอบ (ซ่อนไว้ก่อนและดันขึ้นไป 10px) */
+.custom-separated-faq .accordion-body {
+  opacity: 0;
+  transform: translateY(-10px);
+  /* หน่วงเวลา (Delay) ไว้ 0.15s ให้กล่องกางลงมาก่อนแล้วข้อความค่อยค่อยๆ ลอยตามลงมา */
+  transition: opacity 0.2s ease 0.05s, transform 0.2s ease 0.05s; 
+}
+
+/* 3. เมื่อกล่องถูกกางออก (Bootstrap จะเติมคลาส .show ให้) ข้อความจะเฟดปรากฏขึ้นมา */
+.custom-separated-faq .accordion-collapse.show .accordion-body {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 4. ทำให้ลูกศรหมุนกลับหัวแบบมีจังหวะสปริงเด้งดึ๋ง (Bouncy Rotation) */
+.custom-separated-faq .accordion-button::after {
+  transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) !important;
+}
+
+/* 5. (ออปชันเสริม) เวลากดค้างที่ปุ่มให้กล่องยุบตัวลงนิดนึงเหมือนถูกกดจริงๆ */
+.custom-separated-faq .accordion-button:active {
+  transform: scale(0.99);
+  transition: transform 0.1s;
+}
+
+/* === SCROLL REVEAL ANIMATION === */
+
+/* สถานะเริ่มต้น: โปร่งใสและโดนดันลงไปข้างล่าง 30px */
+.reveal-fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* สถานะทำงาน (JS จะเป็นคนเติมคลาสนี้ให้): เฟดสว่างและลอยกลับมาที่เดิม */
+.reveal-fade-up.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* เล่นลูกเล่นให้แต่ละกล่องหน่วงเวลาไม่เท่ากัน (กล่อง 1 มาก่อน กล่อง 2 ตามมาทีหลัง) */
+.custom-separated-faq .accordion-item:nth-child(1) { transition-delay: 0.1s; }
+.custom-separated-faq .accordion-item:nth-child(2) { transition-delay: 0.2s; }
+.custom-separated-faq .accordion-item:nth-child(3) { transition-delay: 0.3s; }
+.custom-separated-faq .accordion-item:nth-child(4) { transition-delay: 0.4s; }
+
+/* --- MASSIVE FOOTER TEXT & BASE --- */
+
+/* 1. ตัด padding ด้านล่างของ footer-bg เดิมออก เพื่อไม่ให้มีช่องโหว่ระหว่างตัวอักษรกับฐาน */
+.footer-bg {
+  padding-bottom: 0 !important;
+}
+
+.massive-footer-text {
+  font-size: 18vw; /* ปรับขนาดให้เต็มจอสะใจ */
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden; 
+}
+
+/* 2. ตั้งค่าตัวอักษรแต่ละตัวให้แยกกัน และตัดพื้นที่ว่างด้านล่างทิ้ง */
+.massive-footer-text span {
+  color: var(--text-main); /* ตั้งสีให้ตรงกับฐาน */
+  display: inline-block;
+  line-height: 0.72; /* สำคัญมาก: กดบรรทัดให้ตัวหนังสือจมลงไปแตะขอบฐานพอดี */
+  transform-origin: bottom center; /* เวลายืด ให้ยืดจากฐานขึ้นไปข้างบน */
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.3s ease;
+}
+
+/* 🌟 เอฟเฟกต์ตอนเอาเมาส์ชี้: กดตัวหนังสือจมลงไปหาฐาน 🌟 */
+.massive-footer-text span:hover {
+  /* ดันลงมา 20px และหดตัวลงนิดนึง (0.95) ให้เหมือนโดนน้ำหนักกดทับ */
+  transform: translateY(20px) scale(0.95); 
+  color: var(--primary); /* เปลี่ยนเป็นสีหลักตอนถูกกด */
+}
+
+/* 4. สร้างฐานล่างสุดให้สีกลืนเป็นเนื้อเดียวกับตัวอักษร */
+.footer-base {
+  background-color: var(--text-main); 
+  margin-top: -1px;
+  position: relative;
+  z-index: 2;
+  width: 100%; /* บังคับให้กว้างเต็มพื้นที่ */
+  overflow: hidden; /* ป้องกันไม่ให้มีอะไรทะลุขอบจอ */
+}
+
+/* 5. สลับสีข้อความในฐาน ให้เป็นสีพื้นของเว็บแทน (จะได้มองเห็น) */
+.base-text {
+  color: var(--bg-main) !important; 
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+.base-text.text-hover:hover {
+  opacity: 1;
+  color: var(--primary) !important;
+}
+
+/* =========================================
+   ULTIMATE DARK MODE FIX FOR FAQ
+========================================= */
+
+/* ดักจับทุกรูปแบบที่เป็นไปได้ของ Dark Mode */
+[data-bs-theme="dark"] #faq .accordion-item,
+[data-theme="dark"] #faq .accordion-item,
+.dark-mode #faq .accordion-item,
+.dark-theme #faq .accordion-item {
+    background-color: #3b2f2b !important; /* บังคับสีน้ำตาลเข้ม/เทาเข้ม ให้กลืนกับพื้นหลัง */
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-bs-theme="dark"] #faq .accordion-button,
+[data-theme="dark"] #faq .accordion-button,
+.dark-mode #faq .accordion-button,
+.dark-theme #faq .accordion-button {
+    background-color: transparent !important;
+    color: #ffffff !important; 
+}
+
+[data-bs-theme="dark"] #faq .accordion-body,
+[data-theme="dark"] #faq .accordion-body,
+.dark-mode #faq .accordion-body,
+.dark-theme #faq .accordion-body {
+    background-color: transparent !important;
+    color: rgba(255, 255, 255, 0.75) !important; 
+}
+
+/* สีข้อความหัวข้อตอนที่ "กางออกแล้ว" (Hover/Active) */
+[data-bs-theme="dark"] #faq .accordion-button:not(.collapsed),
+[data-theme="dark"] #faq .accordion-button:not(.collapsed),
+.dark-mode #faq .accordion-button:not(.collapsed),
+.dark-theme #faq .accordion-button:not(.collapsed) {
+    color: var(--primary, #e67e22) !important; /* เปลี่ยนเป็นสีหลักของคุณ */
+    box-shadow: none !important;
+}
+
+/* แก้สีลูกศรชี้ลง/ขึ้น ให้กลายเป็นสีขาว */
+[data-bs-theme="dark"] #faq .accordion-button::after,
+[data-theme="dark"] #faq .accordion-button::after,
+.dark-mode #faq .accordion-button::after,
+.dark-theme #faq .accordion-button::after {
+    filter: invert(1) grayscale(100%) brightness(200%) !important;
+}
